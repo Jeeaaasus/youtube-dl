@@ -3,7 +3,7 @@ name: Push New Release Version Image
 on:
   workflow_dispatch:
   push:
-    branches: 
+    branches:
       - 'master'
     paths:
       - 'release-versions/latest.txt'
@@ -31,7 +31,7 @@ jobs:
       - name: Set version
         run: |
           RELEASE_VERSION=$(cat release-versions/latest.txt)
-          sed -i -E 's!(pip install yt-dlp\[default\])!\1=='"$RELEASE_VERSION"'!i' Dockerfile
+          sed -i -E 's!(pip.*yt-dlp.*\])!\1=='"$RELEASE_VERSION"'!i' Dockerfile
 
       - name: Set tag
         run: |

@@ -72,7 +72,7 @@ RUN set -x && \
     rm -rf /tmp/*
 
 RUN set -x && \
-    /home/abc/.venv/bin/pip --no-cache-dir install yt-dlp[default]
+    /home/abc/.venv/bin/pip --no-cache-dir install yt-dlp[default,pin-curl-cffi]
 
 VOLUME /config /downloads
 
